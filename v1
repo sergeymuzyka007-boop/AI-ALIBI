@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- SEO & Social Media Meta Tags -->
+    <title>AI ALIBI — Генератор оправданий на базе ИИ</title>
+    <meta name="description" content="Бесплатный генератор правдоподобных оправданий для любой жизненной ситуации. Более 100к вариантов от нейросети.">
+    
+    <!-- Open Graph / Facebook / Telegram -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI ALIBI — Твой личный генератор оправданий">
+    <meta property="og:description" content="100к+ вариантов от правдоподобных до безумных. Генерируй и копируй!">
+    <!-- Стандартная иконка робота для превью -->
+    <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/4712/4712035.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" type="image/png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&family=Inter:wght@900&display=swap');
+
+        :root {
+            --accent-primary: #00f2ff;
+            --accent-secondary: #7000ff;
+            --bg-dark: #02040a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(112, 0, 255, 0.05) 0%, transparent 40%);
+            margin: 0;
+            padding: 20px 15px;
+        }
+
+        .glass-card {
+            background: rgba(13, 17, 23, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8);
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .scanner-line {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+            box-shadow: 0 0 15px var(--accent-primary);
+            opacity: 0; z-index: 50;
+        }
+
+        @keyframes scanning {
+            0% { top: 0; opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .scanning-active .scanner-line { animation: scanning 1.5s ease-in-out; }
+
+        .logo-brand {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-size: clamp(1.5rem, 6vw, 2.5rem);
+            background: linear-gradient(90deg, #fff, var(--accent-primary), #fff, var(--accent-secondary), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .category-item {
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+        }
+
+        .category-item.active {
+            border-color: var(--accent-primary);
+            background: rgba(0, 242, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .slider-track-visual {
+            width: 100%; height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        #sliderProgress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none; width: 100%; background: transparent;
+            position: absolute; top: 50%; transform: translateY(-50%); margin: 0; z-index: 10;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 24px; width: 24px; border-radius: 50%;
+            background: #fff; box-shadow: 0 0 15px var(--accent-primary);
+            border: 5px solid var(--bg-dark); cursor: pointer;
+        }
+
+        .ad-slot {
+            background: rgba(255,255,255,0.02);
+            border: 1px dashed rgba(255,255,255,0.1);
+            min-height: 90px;
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.2); font-size: 10px;
+            text-transform: uppercase; letter-spacing: 2px; border-radius: 15px;
+        }
+
+        .typing::after { content: '_'; animation: blink 0.7s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="max-w-[650px] mx-auto mb-6 ad-slot">Место для рекламы</div>
+
+    <article id="mainCard" class="glass-card rounded-[2.5rem] p-6 md:p-10">
+        <div class="scanner-line"></div>
+        
+        <header class="text-center mb-8 flex flex-col items-center gap-3">
+            <h1 class="logo-brand">AI ALIBI</h1>
+            <p class="text-[9px] font-black tracking-[0.4em] text-slate-500 uppercase">100,000+ вариантов нейро-генерации</p>
+        </header>
+
+        <section class="space-y-8">
+            <div class="grid grid-cols-4 gap-2" id="catGrid"></div>
+
+            <div class="space-y-4">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Тональность</h2>
+                    <span id="levelIndicator" class="text-[11px] font-black text-cyan-400">Правдоподобно</span>
+                </div>
+                <div class="relative h-6 flex items-center">
+                    <div class="slider-track-visual"><div id="sliderProgress" style="width:0%"></div></div>
+                    <input type="range" id="intensity" min="0" max="2" value="0" step="1" oninput="updateLevel()">
+                </div>
+            </div>
+
+            <button onclick="generateAlibi()" id="genBtn" class="bg-white text-black w-full py-5 rounded-2xl font-black text-sm tracking-widest uppercase hover:bg-cyan-400 transition-all">
+                Сгенерировать
+            </button>
+
+            <div id="resultContainer" class="hidden">
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+                    <p id="resultText" class="text-lg text-slate-100 leading-relaxed italic"></p>
+                    <button onclick="copyOutput()" class="mt-4 text-[10px] font-bold text-cyan-500 uppercase flex items-center gap-2">
+                        Скопировать результат + ссылку
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-10 pt-6 border-t border-white/5 text-center text-[10px] text-slate-500">
+            Используйте ответственно. Сгенерировано AI Alibi Engine V3.5
+        </footer>
+    </article>
+
+    <div id="notification" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-white text-black px-8 py-3 rounded-full font-black text-[10px] uppercase opacity-0 transition-all pointer-events-none">Скопировано</div>
+
+    <script>
+        const database = {
+            work: {
+                real: {
+                    start: ["В главном офисе внезапно инициировали аудит", "Произошел критический сбой на линии провайдера", "СБ заблокировала проходную из-за проверки", "В серверной сработала система пожаротушения", "Произошла утечка данных в партнерском отделе", "Руководство созвало экстренный созвон", "Локальная сеть упала под весом DDoS-атаки", "В БЦ отключили лифты на профилактику", "Мой рабочий токен был аннулирован"],
+                    mid: ["из-за чего пришлось эвакуировать весь отдел", "в связи с глобальным сбоем в инфраструктуре", "поскольку зависла база сотрудников", "так как протокол требует ручного вмешательства", "ввиду необходимости отката на бэкап за {NUM} число"],
+                    end: ["буду доступен через {TIME} ч.", "задержусь до полного устранения проблемы", "занимаюсь восстановлением доступа к файлам", "координирую работу ремонтной бригады"]
+                },
+                creative: {
+                    start: ["Весь офисный софт заговорил на латыни", "ИИ-ассистент осознал себя и закрыл все двери", "Принтер начал печатать черные квадраты"],
+                    mid: ["пытаясь заставить нас выучить {LANG}", "удаляя файлы каждого, кто не принес {FOOD}", "требуя признания прав разумных предметов"],
+                    end: ["теперь мы ждем кибер-экзорциста", "пытаюсь договориться с техникой миром", "ищу способ перезагрузить матрицу"]
+                }
+            },
+            study: {
+                real: {
+                    start: ["В электронной зачетке произошел сбой", "Деканат потерял курсовую при миграции", "Библиотеку закрыли на проверку фондов"],
+                    mid: ["из-за чего аннулировали результаты модуля {NUM}", "поскольку сервер кафедры №{NUM} перегрелся"],
+                    end: ["сижу в очереди в учебную часть", "придется всё переписывать вручную", "жду решения комиссии"]
+                }
+            },
+            family: {
+                real: {
+                    start: ["У соседей сверху прорвало стояк в {TIME}:00", "Питомец случайно съел важные документы", "Замок входной двери заклинило"],
+                    mid: ["пришлось ждать слесаря №{NUM}", "и теперь мы в ветклинике", "так что я заперт внутри"],
+                    end: ["не смогу выйти, пока не перекроют воду", "буду на связи через {TIME} часа", "жду мастера по вскрытию"]
+                }
+            },
+            dating: {
+                real: {
+                    start: ["Застрял в лифте между этажами", "Машина не открывается с брелка", "Застрял в пробке из-за кортежа"],
+                    mid: ["обещали вызволить в течение часа", "навигатор показывает 'глухо' на 5 км", "водитель такси уехал не туда"],
+                    end: ["очень извиняюсь, буду позже", "уже в пути, буду через 20 минут", "надеюсь на понимание"]
+                }
+            },
+            gov: {
+                real: {
+                    start: ["Налоговая заблокировала счета по ошибке", "Госуслуги выдали ошибку 403", "Паспортный стол изменил график"],
+                    mid: ["из-за сбоя в реестре №{NUM}", "в связи с переездом архива", "так как база на реконструкции"],
+                    end: ["сижу в очереди, буду позже", "разбираюсь с бюрократией", "жду обновления статуса"]
+                }
+            },
+            friends: {
+                real: {
+                    start: ["Внезапно нагрянули старые знакомые", "У друга сломалась машина в районе {CITY}", "Случайно оставил ключи внутри"],
+                    mid: ["и теперь мы ищем эвакуатор", "так как ситуация требует моего участия"],
+                    end: ["буду на связи через пару часов", "разгребу дела и присоединюсь"]
+                }
+            },
+            home: {
+                real: {
+                    start: ["Дома выбило пробки, и сгорел роутер", "Сломался холодильник, всё тает", "Кот застрял в вентиляции"],
+                    mid: ["жду электрика из ЖЭКа", "пытаясь спасти продукты на {NUM} рублей"],
+                    end: ["буду дома, пока всё не починят", "сейчас не до чего"]
+                }
+            },
+            other: {
+              real: {
+                start: ["Произошла аномальная задержка во времени", "Весь транспорт в {CITY} встал из-за тумана", "Меня спутали с известным актером"],
+                mid: ["из-за чего пришлось ехать в отделение", "поскольку это создало опасный прецедент"],
+                end: ["ситуация под контролем", "скоро во всем разберусь"]
+              }
+            }
+        };
+
+        const categories = [
+            { id: 'work', name: 'Работа', icon: '💼' },
+            { id: 'study', name: 'Учеба', icon: '🎓' },
+            { id: 'family', name: 'Семья', icon: '🏠' },
+            { id: 'dating', name: 'Свидание', icon: '🌹' },
+            { id: 'gov', name: 'Сервисы', icon: '🏦' },
+            { id: 'friends', name: 'Друзья', icon: '🍻' },
+            { id: 'home', name: 'Быт', icon: '🔧' },
+            { id: 'other', name: 'Хаос', icon: '🌀' }
+        ];
+
+        let currentCat = 'work';
+        let lastResult = "";
+
+        function init() {
+            const grid = document.getElementById('catGrid');
+            categories.forEach(cat => {
+                const item = document.createElement('div');
+                item.className = `category-item p-3 rounded-xl flex flex-col items-center justify-center gap-1 bg-white/5 ${cat.id === 'work' ? 'active' : ''}`;
+                item.onclick = () => {
+                    document.querySelectorAll('.category-item').forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    currentCat = cat.id;
+                };
+                item.innerHTML = `<span class="text-xl">${cat.icon}</span><span class="text-[8px] font-bold uppercase opacity-60 text-center">${cat.name}</span>`;
+                grid.appendChild(item);
+            });
+            updateLevel();
+        }
+
+        function updateLevel() {
+            const val = document.getElementById('intensity').value;
+            const indicator = document.getElementById('levelIndicator');
+            const progress = document.getElementById('sliderProgress');
+            const states = ["Правдоподобно", "Креативно", "Безумно"];
+            const colors = ["#00f2ff", "#7000ff", "#ff0055"];
+            progress.style.width = (val / 2) * 100 + '%';
+            indicator.innerText = states[val];
+            indicator.style.color = colors[val];
+        }
+
+        function replacePlaceholders(str) {
+            return str
+                .replace(/{NUM}/g, () => Math.floor(Math.random() * 900 + 100))
+                .replace(/{TIME}/g, () => Math.floor(Math.random() * 5 + 1))
+                .replace(/{CITY}/g, () => ["Самары", "Омска", "Берлина", "Токио"][Math.floor(Math.random() * 4)])
+                .replace(/{LANG}/g, () => ["латынь", "эльфийский", "двоичный код"][Math.floor(Math.random() * 3)]);
+        }
+
+        async function generateAlibi() {
+            const btn = document.getElementById('genBtn');
+            const level = document.getElementById('intensity').value;
+            const container = document.getElementById('resultContainer');
+            const textEl = document.getElementById('resultText');
+            const card = document.getElementById('mainCard');
+
+            btn.disabled = true;
+            card.classList.add('scanning-active');
+            container.classList.add('hidden');
+            
+            await new Promise(r => setTimeout(r, 1200));
+            card.classList.remove('scanning-active');
+
+            let text = "";
+            const catData = database[currentCat] || database['work'];
+
+            if (level == 2) {
+                const absurd = [
+                    "Я случайно стал свидетелем съемок фильма и меня заставили быть в массовке.",
+                    "Мой робот-пылесос объявил себя суверенным государством и забаррикадировал дверь.",
+                    "Я пытался помочь бабушке перевести через дорогу козу, и мы заблудились.",
+                    "Меня похитили инопланетяне, но вернули, когда узнали мой IQ."
+                ];
+                text = absurd[Math.floor(Math.random() * absurd.length)];
+            } else {
+                const mode = level == 0 ? 'real' : 'creative';
+                const data = catData[mode] || catData['real'];
+                const s = data.start[Math.floor(Math.random() * data.start.length)];
+                const m = data.mid[Math.floor(Math.random() * data.mid.length)];
+                const e = data.end[Math.floor(Math.random() * data.end.length)];
+                text = replacePlaceholders(`${s} ${m}, ${e}.`);
+            }
+
+            lastResult = text;
+            container.classList.remove('hidden');
+            textEl.innerHTML = '';
+            textEl.classList.add('typing');
+            
+            for (let char of text) {
+                textEl.innerHTML += char;
+                await new Promise(r => setTimeout(r, 15));
+            }
+            textEl.classList.remove('typing');
+            btn.disabled = false;
+        }
+
+        function copyOutput() {
+            const text = document.getElementById('resultText').innerText;
+            const currentUrl = window.location.origin + window.location.pathname;
+            const finalContent = `${text}\n\n🤖 Сгенерировано в AI ALIBI: ${currentUrl}`;
+            
+            const el = document.createElement('textarea');
+            el.value = finalContent;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            const n = document.getElementById('notification');
+            n.style.opacity = '1';
+            setTimeout(() => n.style.opacity = '0', 2000);
+        }
+
+        init();
+    </script>
+</body>
+</html>
